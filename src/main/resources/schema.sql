@@ -1,0 +1,33 @@
+CREATE TABLE IF NOT EXISTS task_type
+(
+   id INT PRIMARY KEY AUTO_INCREMENT,
+   type VARCHAR(20) NOT NULL,
+   comment VARCHAR(255) DEFAULT NULL
+);
+
+CREATE TABLE IF NOT EXISTS task (
+  id int PRIMARY KEY AUTO_INCREMENT,
+  user_id int NOT NULL,
+  type_id int NOT NULL,
+  title varchar(255) NOT NULL,
+  detail text,
+  deadline TIMESTAMP NOT NULL
+) ;
+
+CREATE TABLE IF NOT EXISTS authority (
+  id VARCHAR(50) NOT NULL,
+  order_seq INT NOT NULL,
+  PRIMARY KEY (id)
+);
+
+CREATE TABLE IF NOT EXISTS app_user (
+  id INT PRIMARY KEY AUTO_INCREMENT,
+  username VARCHAR(50) NOT NULL,
+  email VARCHAR(70) NOT NULL,
+  password VARCHAR(60) NOT NULL,
+  enabled BOOLEAN NOT NULL,
+  authority_id VARCHAR(50) NOT NULL,
+  tempkey VARCHAR(255)
+);
+
+
